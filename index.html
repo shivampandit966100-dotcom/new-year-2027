@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year 2027, dear friends</title>
+<meta name="claude:search" content="A New Year greeting page saying goodbye to 2026 and welcome to 2027. It has confetti, a tap-to-open gift card, greetings and an illustration of ten friends.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;900&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#1d1150;--card:#2c1b70;--ink:#fff8e7;--gold:#ffc83d;--pink:#ff5d8f;--teal:#35d0ba}
+*{box-sizing:inherit;margin:0}
+body{background:var(--bg);color:var(--ink);font:19px/1.65 Nunito,system-ui,sans-serif;text-align:center}
+main{max-width:640px;margin:auto;padding:16px}
+section{min-height:88vh;display:flex;flex-direction:column;justify-content:center;gap:18px;border:3px solid var(--gold);border-radius:32px;outline:2px dashed var(--pink);outline-offset:-12px}
+section:not(.on){display:none}
+section.on{padding:36px 24px;animation:zoom .9s both}
+section:nth-of-type(4n+2).on{animation-name:flip}
+section:nth-of-type(4n+3).on{animation-name:circle;background:var(--card)}
+section:nth-of-type(4n+4).on{animation-name:spin}
+.page{color:var(--gold);font-size:1rem}
+.list p{background:var(--card);border:1px solid var(--teal);border-radius:16px;padding:12px;margin:0 0 10px}
+@keyframes zoom{from{transform:scale(.2);opacity:0}}
+@keyframes flip{from{transform:perspective(800px) rotateY(90deg);opacity:0}}
+@keyframes circle{from{clip-path:circle(0)}to{clip-path:circle(110%)}}
+@keyframes spin{from{transform:rotate(-200deg) scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){section.on{animation:none!important}}
+section{padding:36px 0}
+h1,h2,.big{font-family:Fraunces,Georgia,serif;line-height:1.15}
+h2{font-size:1.7rem;margin-bottom:16px}
+.old{font-size:2rem;opacity:.55;text-decoration:line-through var(--pink) 4px}
+.big{font-size:clamp(5rem,32vw,10rem);color:var(--gold)}
+button{font:700 1rem Nunito,sans-serif;background:var(--pink);color:#1d1150;border:0;border-radius:99px;padding:14px 28px;cursor:pointer;align-self:center}
+.gift{display:block;width:100%;aspect-ratio:8/5;padding:20px;border-radius:20px;background:var(--gold);position:relative;overflow:hidden}
+.gift span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;transition:opacity .5s,transform .5s}
+.front{background:linear-gradient(90deg,transparent 44%,var(--pink) 44% 56%,transparent 56%),var(--gold);font-size:4rem}
+.front b{background:var(--bg);color:var(--ink);font-size:1rem;padding:6px 16px;border-radius:99px}
+.open .front{opacity:0;transform:translateY(-100%)}
+p+p{margin-top:12px}
+svg{width:100%;height:auto;background:var(--card);border-radius:20px}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<section class="hero">
+  <p class="old">Goodbye 2026</p>
+  <p>Welcome to the New Year</p>
+  <h1 class="big">2027</h1>
+  <p class="big" style="font-size:1.8rem;color:var(--teal)">To my dear friends</p>
+  <button id="boom">Celebrate 🎉</button>
+</section>
+
+<section>
+  <h2>Counting down to 2027</h2>
+  <p class="big" id="count" style="font-size:2.2rem;color:var(--teal)"></p>
+  <p>A few more days, then a fresh new chapter for all of us. ✨</p>
+</section>
+
+<section>
+  <h2>A gift for you</h2>
+  <button class="gift" id="gift" aria-live="polite">
+    <span><strong class="big" style="font-size:1.6rem">Friendship Gift Card</strong>Good for unlimited laughs, late-night chats and one treat on me in 2027.</span>
+    <span class="front">🎁<b>Tap to open</b></span>
+  </button>
+</section>
+
+<section>
+  <h2>Thank you, 2026</h2>
+  <div class="list"><p>😂 The jokes only we understand</p><p>☕ Chai and talks that ran too long</p><p>🤝 Showing up on the hard days</p><p>📸 Silly photos we’ll keep forever</p></div>
+</section>
+
+<section>
+  <h2>My wishes for you</h2>
+  <p>Thank you for every laugh, every call and every moment you stood by me in 2026.</p>
+  <p>May 2027 bring you good health, big wins, peaceful days and many reasons to smile. Let’s make more memories together.</p>
+  <p><strong>Happy New Year, my friends! ❤️</strong></p>
+</section>
+
+<section>
+  <h2>Your 2027 lucky message</h2>
+  <p id="luck" aria-live="polite" style="font-size:1.4rem">🔮 Tap below to see yours</p>
+  <button id="pick">Show my message</button>
+</section>
+
+<section>
+  <h2>Our promises for 2027</h2>
+  <div class="list"><p>📞 Call, not just text</p><p>🧳 Take one trip together</p><p>💪 Cheer for each other’s goals</p><p>🎂 Never miss a birthday</p></div>
+</section>
+
+<section>
+  <h2>Our gang of ten</h2>
+  <svg id="gang" viewBox="0 0 300 200" role="img" aria-label="Illustration of ten friends celebrating together"></svg>
+</section>
+</main>
+<script>
+const skin=['#f2c094','#c98b5e','#8d5a3b','#e8ac7e','#a96f4a'],shirt=['#ff5d8f','#35d0ba','#ffc83d','#7aa2ff','#ff8a4c'],hair=['#1b1210','#4a2c1d','#111','#6b3b20'];
+let s='';
+for(let i=0;i<10;i++){
+  const back=i<5,x=(back?35:50)+(i%5)*55-(back?0:5),y=back?65:125;
+  s+=`<path d="M${x-27} 200V${y+45}q0-25 27-25t27 25V200z" fill="${shirt[(i+(back?0:2))%5]}"/><circle cx="${x}" cy="${y-4}" r="${i%2?21:19}" fill="${hair[i%4]}"/><circle cx="${x}" cy="${y}" r="17" fill="${skin[(i*3)%5]}"/><path d="M${x-7} ${y-3}h2M${x+5} ${y-3}h2M${x-7} ${y+6}q7 8 14 0" stroke="#1b1210" stroke-width="2.5" stroke-linecap="round" fill="none"/>`;
+}
+gang.innerHTML=s;
+
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+let bits=[],run=false;
+function size(){cv.width=innerWidth;cv.height=innerHeight}
+size();addEventListener('resize',size);
+function burst(n=160){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  for(let i=0;i<n;i++)bits.push({x:Math.random()*cv.width,y:-Math.random()*cv.height*.6,vx:Math.random()*2-1,vy:2+Math.random()*3,a:Math.random()*6,c:shirt[i%5]});
+  if(!run){run=true;draw()}
+}
+function draw(){
+  g.clearRect(0,0,cv.width,cv.height);
+  bits=bits.filter(p=>p.y<cv.height);
+  for(const p of bits){p.x+=p.vx;p.y+=p.vy;p.a+=.1;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle=p.c;g.fillRect(-4,-3,8,6*Math.abs(Math.cos(p.a))+1);g.restore()}
+  if(bits.length)requestAnimationFrame(draw);else run=false;
+}
+boom.onclick=()=>burst();
+gift.onclick=()=>{gift.classList.add('open');burst(100)};
+const steps=[...document.querySelectorAll('section')],labels=['Countdown dekho ⏳','Andar kya hai? 🎁','2026 ki yaadein 📸','Meri wishes padho 💌','Apna lucky message 🔮','Hamare vaade 🤝','Hamari gang dekho 👯','Phir se shuru karo 🔁'];
+const msgs=['A big win is coming your way 🏆','A trip you’ll never forget ✈️','Good health and calm days 🌿','New chances, take them boldly 🚀','Lots of love and laughter ❤️'];
+let m=Math.floor(Math.random()*5);
+pick.onclick=()=>{luck.textContent=msgs[m++%5];burst(60)};
+function tick(){const t=Math.max(0,new Date(2027,0,1)-Date.now())/1000|0;count.textContent=t?`${t/86400|0}d ${t/3600%24|0}h ${t/60%60|0}m ${t%60}s`:'2027 is here! 🎉'}
+tick();setInterval(tick,1000);
+steps.forEach((sec,i)=>{
+  sec.insertAdjacentHTML('afterbegin',`<p class="page">Page ${i+1} of ${steps.length}</p>`);
+  const b=document.createElement('button');
+  b.textContent=labels[i];
+  b.onclick=()=>{sec.classList.remove('on');steps[(i+1)%steps.length].classList.add('on');gift.classList.remove('open');scrollTo(0,0);burst(120)};
+  sec.append(b);
+});
+steps[0].classList.add('on');
+burst();
+</script>
+</body>
+</html>
